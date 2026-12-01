@@ -14,5 +14,10 @@ ATUIN_SYNC = "false"
 # which 25-pebble-hw-volume.sh needs: nothing in the Fedora KDE spin depends on
 # it, so a fresh install can't be assumed to have it. Hardware, not profile —
 # a plain [packages] block, as with fprintd on uceap-dev01.
+#
+# gaze + gaze-kde: face unlock for the lock screen, sudo and polkit, in place
+# of the fingerprint reader this desktop doesn't have. The repo is
+# scripts.tag-coach/pre-04-gaze-copr.sh; the PAM wiring (login screen left on
+# password) and camera settings are scripts.tag-coach/26-gaze.sh.
 [packages]
-fedora = ["alsa-utils"]
+fedora = ["alsa-utils", "gaze", "gaze-kde"]
