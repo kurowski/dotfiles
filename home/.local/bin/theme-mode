@@ -22,7 +22,8 @@
 # ghostty is deliberately absent: it has native light:/dark: theme support and
 # reads the system setting itself — the portal on Linux, the appearance on
 # macOS. zsh-patina and eza ride on the 8 ANSI colors, so they follow ghostty
-# for free.
+# for free. Kwi has no such support yet (KDE bug 529918), so `reload` sets its
+# scheme.
 set -euo pipefail
 
 config="${XDG_CONFIG_HOME:-$HOME/.config}/theme-mode/config"
@@ -163,6 +164,25 @@ reload() {
   # Sourced from tmux.conf.
   printf "set -g @catppuccin_flavor '%s'\n" "$flav" \
     | write_if_changed "$state_dir/tmux.conf" || true
+
+  # Kwi (KDE's Flatpak terminal) has no light/dark pairing of its own; its only
+  # automatic choice is the KDE colors, i.e. Breeze. Choosing your own pair is
+  # https://bugs.kde.org/show_bug.cgi?id=529918, and once that lands this block
+  # can go. Until then, point it at the matching Catppuccin scheme from
+  # home.tag-kde.
+  #
+  # Scheme IDs carry the file extension: "konsole:CatppuccinLatte" alone
+  # silently falls back to the default. Kwi reads this only at startup: a
+  # running Kwi keeps the old scheme in open windows and new ones alike until
+  # it's quit and relaunched.
+  local kwi_rc="$HOME/.var/app/org.kde.kwi/config/kwiterminalrc"
+  if [[ -d "$HOME/.var/app/org.kde.kwi" ]] && command -v kwriteconfig6 >/dev/null 2>&1; then
+    local kwi_scheme=CatppuccinMocha
+    [[ "$flav" == "$light_flavor" ]] && kwi_scheme=CatppuccinLatte
+    mkdir -p "$(dirname "$kwi_rc")"
+    kwriteconfig6 --file "$kwi_rc" --group Appearance --key ColorScheme \
+      "konsole:${kwi_scheme}.colorscheme" || true
+  fi
 
   # Written last: it's the file .zshrc watches, so it should only flip once
   # everything it implies is already on disk.

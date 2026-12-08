@@ -263,6 +263,12 @@ ubuntu = ["btop", "openssh-server"]
 [packages."tag:kde"]
 arch = ["plasma-meta", "sddm"]
 
+# Kwi, KDE's newer terminal; Fedora doesn't package it, Flathub does. Its
+# font is set by scripts.tag-kde/05-kwi-font.sh, its Catppuccin schemes live
+# in home.tag-kde/.var/app/org.kde.kwi/, and theme-mode picks Latte or Mocha.
+[packages."tag:desktop.tag:kde".flatpak]
+all = ["org.kde.kwi"]
+
 [packages."tag:gnome"]
 ubuntu = [
   "gnome-browser-connector",
