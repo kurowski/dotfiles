@@ -8,10 +8,10 @@ name = "work"
 extra = ["desktop"]
 
 [vars]
-THEME       = "light"
-OP_ACCOUNT  = "team-uceap"
-ATUIN_SYNC  = "true"
-ATUIN_VAULT = "Employee"
+THEME             = "light"
+OP_ACCOUNT        = "team-uceap"
+HOMIE_ATUIN_SYNC  = "true"
+HOMIE_ATUIN_VAULT = "Employee"
 
 [packages."tag:work"]
 macos = [

@@ -26,7 +26,7 @@ OP_ACCOUNT = "team-uceap"
 # If the box was bootstrapped without those vars, it stays logged out until
 # the script is re-run from a shell that has them:
 #   bash ~/Projects/dotfiles/scripts/06-atuin-sync.sh
-ATUIN_SYNC = "false"
+HOMIE_ATUIN_SYNC = "false"
 
 # No [packages] block: Fedora's base list already carries docker-ce, the compose
 # plugin, buildx, and containerd, and scripts.tag-fedora/pre-01-fedora-repos.sh

@@ -192,7 +192,7 @@ extra = ["desktop", "kde"]  # additional tags beyond auto-derived ones
 [vars]
 THEME = "dark"
 OP_ACCOUNT = "my"  # 1Password account for op CLI
-ATUIN_SYNC = "false"
+HOMIE_ATUIN_SYNC = "false"
 ```
 
 Work hosts also set `[user] email` as override (different from base config).
@@ -230,6 +230,16 @@ get secrets via devcontainer CLI's containerEnv/remoteEnv instead of 1Password.
 **1Password account names**: The `OP_ACCOUNT` variable ("my", "team-uceap") refers
 to 1Password account names, not Linux user names. This is set per-host in
 `hosts/<host>.toml` under `[vars]`.
+
+**`[vars]` names leak into every script's environment**: homie exports `[vars]`
+verbatim as environment variables, so a var name can collide with a tool's own
+`TOOL_*` config-override namespace. This bit us with `ATUIN_SYNC = "true"`:
+atuin reads `ATUIN_SYNC` as an override for its `[sync]` config *table*, so
+every atuin command aborted with `could not load client settings`, which made
+`06-atuin-sync.sh` misread "settings broken" as "not logged in" and fail the
+apply. Homie-only knobs are therefore prefixed `HOMIE_`
+(`HOMIE_ATUIN_SYNC`, `HOMIE_ATUIN_VAULT`). When adding a var, check it is not
+in the config namespace of the tool it configures.
 
 **Theme system — Latte for work, Mocha for personal**:
 Catppuccin themes are collected from upstream repos (catppuccin/eza, catppuccin/tmux,

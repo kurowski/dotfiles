@@ -8,10 +8,10 @@ name = "work"
 extra = ["desktop", "kde"]
 
 [vars]
-THEME       = "light"
-OP_ACCOUNT  = "team-uceap"
-ATUIN_SYNC  = "true"
-ATUIN_VAULT = "Employee"
+THEME             = "light"
+OP_ACCOUNT        = "team-uceap"
+HOMIE_ATUIN_SYNC  = "true"
+HOMIE_ATUIN_VAULT = "Employee"
 
 # Hardware, not profile — hence a plain [packages] block rather than the
 # work-tagged one below. Both entries here are things no other host has the

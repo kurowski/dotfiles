@@ -7,7 +7,7 @@ extra = ["server"]
 [vars]
 THEME      = "dark"
 OP_ACCOUNT = "my"
-ATUIN_SYNC = "false"
+HOMIE_ATUIN_SYNC = "false"
 
 # winston isn't a "desktop" host but still needs docker. rclone runs the
 # B2 backups (scripts.tag-winston/30-backups.sh).
