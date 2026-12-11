@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Enable the docker daemon, add the current user to the docker group,
-# then log Docker into GHCR using gh's existing auth token (needed for
+# then point Docker's GHCR auth at gh's existing token (needed for
 # private org images like ghcr.io/uceap/*).
 set -euo pipefail
 
@@ -25,10 +25,21 @@ case ",$HOMIE_TAGS," in *,macos,*) ;; *)
   fi
 ;; esac
 
-if command -v gh >/dev/null 2>&1 \
-  && docker system info >/dev/null 2>&1 \
-  && gh auth status >/dev/null 2>&1; then
-  gh auth token | docker login ghcr.io \
-    -u "$(gh api user --jq .login 2>/dev/null || echo oauth2)" \
-    --password-stdin
+# GHCR auth comes from gh on demand via ~/.local/bin/docker-credential-gh,
+# rather than `docker login`, which would park the token unencrypted in
+# config.json. The config itself isn't symlinked from the repo: docker
+# writes other registries' logins into it, and those must stay out of git.
+cfg="$HOME/.docker/config.json"
+if [[ ! -s "$cfg" ]]; then
+  mkdir -p "$(dirname "$cfg")"
+  ( umask 077; printf '{\n  "credHelpers": {\n    "ghcr.io": "gh"\n  }\n}\n' >"$cfg" )
+elif ! command -v jq >/dev/null 2>&1; then
+  echo "jq not found; add \"credHelpers\": {\"ghcr.io\": \"gh\"} to $cfg by hand" >&2
+elif [[ "$(jq -r '.credHelpers["ghcr.io"] // empty' "$cfg")" != gh ]] \
+  || jq -e '.auths["ghcr.io"]' "$cfg" >/dev/null; then
+  # Also drop any token a previous `docker login ghcr.io` stored.
+  tmp=$(mktemp "$cfg.XXXXXX")
+  jq '.credHelpers["ghcr.io"] = "gh" | del(.auths["ghcr.io"])' "$cfg" >"$tmp"
+  chmod 600 "$tmp"
+  mv "$tmp" "$cfg"
 fi
