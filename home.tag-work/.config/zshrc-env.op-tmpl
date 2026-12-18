@@ -1,6 +1,6 @@
 export JIRA_BASE_URL=https://uceapit.atlassian.net
-export JIRA_API_TOKEN={{ op://Employee/mupia66ql5hjgse7ijnsookwum/credential }}
-export JIRA_EMAIL={{ op://Employee/mupia66ql5hjgse7ijnsookwum/username }}
+export JIRA_API_TOKEN={{ op://Employee/6n23pm7plcxkg2tfnof5b6glnu/credential }}
+export JIRA_EMAIL={{ op://Employee/6n23pm7plcxkg2tfnof5b6glnu/username }}
 export UCEAP_PORTAL_GOOGLE_CLIENT_ID={{ op://Employee/ysuhgai7uvxcab5vqhyods4cvi/username }}
 export UCEAP_PORTAL_GOOGLE_CLIENT_SECRET={{ op://Employee/ysuhgai7uvxcab5vqhyods4cvi/credential }}
 export CYPRESS_MCP_PAT={{ op://Employee/cypress-mcp-pat/credential }}
