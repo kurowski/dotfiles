@@ -30,6 +30,11 @@ homie status  # read-only summary of what homie sees
 - `scripts.tag-X/` — tag-gated scripts, same AND rule as `home.tag-X/`.
 - `scripts/lib/*.bash` — sourced helpers, not scripts (the `*.sh` glob skips them).
 
+`home.tag-kde/.local/share/icons/hicolor/*/apps/ardia.png` is Ardia's own
+"Painted" icon, extracted from `libardia_app.so` (0.2.52). Ardia can't change
+its icon on Linux, so this shadows the packaged one by name; macOS can pick it
+in Ardia's settings.
+
 ## Upstream binaries
 
 Tools whose packaged versions lag (atuin, neovim, starship, tpack, the

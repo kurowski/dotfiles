@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Third-party repos for Fedora: COPRs, dnf repos (VS Code, 1Password,
-# Docker CE), desktop-only (Claude Desktop), profile-specific
+# Docker CE), desktop-only (Claude Desktop, Ardia), profile-specific
 # (Chrome/k8s/HashiCorp on work, RPM Fusion on personal), and the
 # Flathub remote. Each step short-circuits when its target is already
 # in place so re-runs don't need sudo.
@@ -51,6 +51,14 @@ if [[ ",$HOMIE_TAGS," == *,desktop,* ]]; then
   if [[ ! -f /etc/yum.repos.d/claude-desktop-unofficial.repo ]]; then
     sudo curl -fsSL https://pkg.claude-desktop-debian.dev/rpm/claude-desktop-unofficial.repo \
       -o /etc/yum.repos.d/claude-desktop-unofficial.repo
+  fi
+
+  # Ardia browser: https://ardia.dev/docs/linux. The rpm also owns this file
+  # (as config), so fetch upstream's copy rather than writing a variant.
+  if [[ ! -f /etc/yum.repos.d/ardia.repo ]]; then
+    sudo rpm --import https://ardia.dev/rpm/ardia.asc
+    sudo curl -fsSL https://ardia.dev/rpm/ardia.repo \
+      -o /etc/yum.repos.d/ardia.repo
   fi
 fi
 
